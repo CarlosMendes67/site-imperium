@@ -25,10 +25,13 @@ Small construction and trade companies often find out a job lost money only afte
 - [x] Hours per job and projected margin, with variance and forecast final cost
 - [x] Progress billing (autos de medição) with retention, PDF and CSV
 - [x] Site diary dictated by the foreman, organised by AI, confirmed by the foreman
-- [ ] Diary photos and material requests for approval
-- [ ] Offline, installable app for the phone
-- [ ] Collections and export to certified invoicing software
-- [ ] Assistant with sources, margin alerts and weekly summary
+- [x] Diary photos and material requests for approval
+- [x] Installable app; the site diary works offline
+- [x] Margin, deadline and missing-progress-bill alerts, plus a weekly summary
+- [x] Two-step sign-in for administrators
+- [ ] Weekly summary by email
+- [ ] Export to certified invoicing software
+- [ ] Assistant that answers questions, with sources
 
 IMPERIUM does not issue invoices. That stays in the company's certified invoicing software.
 
@@ -36,9 +39,9 @@ IMPERIUM does not issue invoices. That stays in the company's certified invoicin
 
 ### Screens
 
-<img src="assets/margem.jpg" alt="Job margin: projected final margin below the company target, by chapter" width="62%"/> <img src="assets/diario-movel.jpg" alt="Site diary on the phone" width="30%"/>
+<img src="assets/margem.webp" alt="Job margin: projected final margin below the company target, by chapter" width="49%"/> <img src="assets/orcamento.webp" alt="Quote by chapter, with cost and margin per line" width="49%"/>
 
-<img src="assets/fatura.jpg" alt="Validating a supplier invoice read by AI" width="49%"/> <img src="assets/hoje.jpg" alt="Today screen: what needs attention and each job against the margin target" width="49%"/>
+<img src="assets/fatura.webp" alt="Validating a supplier invoice read by AI" width="49%"/> <img src="assets/hoje.webp" alt="Today screen: what needs attention and each job against the margin target" width="49%"/>
 
 <br/>
 
@@ -57,7 +60,9 @@ Started from the foundation of [Assistente de Orçamentos](https://github.com/Ca
 
 <br/>
 
-### See it
+### Try the idea
+
+The page has a margin simulator: tick what went wrong on a job and see the final margin move.
 
 - Presentation page (Portuguese): https://carlosmendes67.github.io/site-imperium
 

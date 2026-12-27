@@ -3,204 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMPERIUM · Gestão de obra com IA</title>
-<meta name="description" content="IMPERIUM: o sistema de gestão para empresas técnicas, com IA. Obras, orçamentos, custos e margem por obra. Em desenvolvimento.">
-<meta name="theme-color" content="#EEF0F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<title>IMPERIUM, gestão de obras com IA</title>
+<meta name="description" content="Saber se a obra dá dinheiro antes de ela acabar. Experimente: veja a margem de uma obra mexer com cada fatura, hora e trabalho a mais.">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://carlosmendes67.github.io/site-imperium/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="IMPERIUM, gestão de obras com IA">
+<meta property="og:description" content="Saber se a obra dá dinheiro antes de ela acabar. Veja a margem mexer com cada fatura, hora e trabalho a mais.">
+<meta property="og:url" content="https://carlosmendes67.github.io/site-imperium/">
+<meta property="og:image" content="https://carlosmendes67.github.io/site-imperium/assets/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Placa preta com a margem prevista de uma obra, 7,8 %, e a escala face ao objetivo de 15 %">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-/* Mesma linguagem visual do Assistente de Orçamentos: betão, grafite e laranja de sinalização; Archivo semi-condensada
-   nos títulos; superfícies planas com junta de 1 px. Telemóvel primeiro. */
-:root{color-scheme:light dark;
---fundo:light-dark(#EEF0F1,#111315);--superficie:light-dark(#FCFCFB,#1A1D20);--tinta:light-dark(#1B1F23,#EEF0F1);
---suave:light-dark(#535A62,#A3AAB1);--linha:light-dark(#D3D7DA,#2C3136);
---marca:light-dark(#C2410C,#EA580C);--marca-escura:light-dark(#9A3412,#C2410C);
---ok:light-dark(#15803D,#4ADE80);--perigo:light-dark(#B91C1C,#F87171);
---aviso:light-dark(#FFFBEB,#2A2210);--aviso-tinta:light-dark(#451A03,#FCD68A)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(36px,6vw,88px) 20px}
-.wrap{max-width:1152px;margin:0 auto}
-h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(44px,7vw,72px);font-weight:800;font-stretch:82%;letter-spacing:-.005em;line-height:1.02}
-h2{font-size:clamp(30px,4vw,40px);font-weight:800;font-stretch:82%}
-h3{font-size:18px;font-weight:700}
-p{margin:0}
-a{color:var(--marca)}
-a:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
-.marca{display:flex;align-items:center;gap:10px}
-.marca .icone{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--marca);color:#fff}
-.marca .nome{font-size:17px;font-weight:800;font-stretch:82%;letter-spacing:.06em}
-.hero{display:grid;gap:40px;align-content:center;max-width:520px;margin:0 auto}
-.hero .texto{display:flex;flex-direction:column;gap:32px}
-.titulo{display:flex;flex-direction:column;gap:16px}
-.lead{font-size:17px;line-height:1.65;color:var(--suave);max-width:34em}
-.oficios{font-size:15px;font-weight:600}
-.estado{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--linha);border-radius:999px;background:var(--superficie);padding:6px 14px;font-size:14px;font-weight:600}
-.estado::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--marca)}
-.small{font-size:14px;color:var(--suave)}
-/* painel de obra (o que a app mostra) */
-.painel{position:relative;margin:0;border:1px solid var(--linha);border-radius:12px;background:var(--superficie)}
-.carimbo{position:absolute;top:-12px;right:20px;transform:rotate(4deg);border:2px solid var(--marca);border-radius:2px;background:var(--superficie);color:var(--marca);font-size:13px;font-weight:800;letter-spacing:.03em;padding:2px 8px}
-.cab{border-bottom:1px dashed var(--linha);padding:20px 20px 16px}
-.cab .rot{font-size:13px;font-weight:600;color:var(--suave)}
-.cab .obra{margin-top:4px;font-size:17px;font-weight:700}
-.linhas{list-style:none;margin:0;padding:8px 20px}
-.linhas li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15px}
-.linhas li:last-child{border-bottom:0}
-.linhas b{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
-.linhas .mau{color:var(--perigo)}
-.alerta{margin:0 20px 20px;border-radius:6px;background:var(--aviso);color:var(--aviso-tinta);padding:10px 14px;font-size:14px}
-.painel figcaption{border-top:1px solid var(--linha);padding:12px 20px;font-size:13px;color:var(--suave)}
-@media (prefers-reduced-motion:no-preference){.hero{animation:surgir .5s both}@keyframes surgir{from{opacity:0;transform:translateY(8px)}}}
-.faixa{background:var(--superficie);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.grelha{display:grid;gap:16px;margin-top:28px}
-.cartao{border:1px solid var(--linha);border-radius:12px;background:var(--fundo);padding:20px;display:flex;flex-direction:column;gap:8px}
-.cartao .n{font-size:28px;font-weight:800;font-stretch:82%;color:var(--marca);line-height:1}
-.cartao p{color:var(--suave)}
-.cartao ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--suave)}
-.feito li::marker{content:"✓  ";color:var(--ok)}
-.falta li::marker{content:"○  ";color:var(--suave)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{border:1px solid var(--linha);border-radius:6px;background:var(--superficie);padding:4px 10px;font-size:14px;font-weight:600}
-@media (min-width:640px){.grelha{grid-template-columns:repeat(3,minmax(0,1fr))}.duas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1024px){.hero{max-width:1152px;grid-template-columns:1.05fr .95fr;gap:80px;align-items:center}}
-footer{border-top:1px solid var(--linha);padding:0 20px}
-.rodape{display:flex;flex-direction:column;gap:12px;padding:20px 0;font-size:13px;color:var(--suave)}
-.rodape a{color:var(--suave)}
-@media (min-width:640px){.rodape{flex-direction:row;align-items:center;justify-content:space-between}}
-/* a app por dentro: capturas reais com dados fictícios */
-.ecras{display:grid;gap:28px;margin-top:28px}
-.ecra{margin:0;display:flex;flex-direction:column;gap:10px}
-.ecra a{display:block;border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--fundo);line-height:0}
-.ecra a:hover{border-color:var(--marca)}
-.ecra img{width:100%;height:auto;display:block}
-.ecra figcaption{font-size:15px;color:var(--suave)}
-.ecra figcaption b{color:var(--tinta);display:block;font-size:16px}
-.ecra.alto a{max-height:640px}
-.ecra.alto img{object-fit:cover;object-position:top}
-@media (min-width:900px){.ecras{grid-template-columns:repeat(6,minmax(0,1fr))}.ecras .largo{grid-column:span 4}.ecras .estreito{grid-column:span 2}.ecras .metade{grid-column:span 3}.ecras .inteiro{grid-column:1 / -1}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-<main class="band">
-  <div class="wrap hero">
-    <div class="texto">
-      <span class="marca">
-        <span class="icone"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
-        <span class="nome">IMPERIUM</span>
-      </span>
-      <div class="titulo">
-        <h1>Saber se a obra dá dinheiro antes de ela acabar</h1>
-        <p class="lead">Obras, orçamentos, custos e cobranças no mesmo sítio. A IA lê faturas e notas de obra e propõe os registos; a pessoa confirma. A margem de cada obra é calculada a partir dos custos reais, e cada número mostra de onde vem.</p>
-        <p class="oficios">Para empresas técnicas de 5 a 50 pessoas: construção e remodelação, eletricidade, canalização, carpintaria e serralharia.</p>
-      </div>
-      <span class="estado">Em desenvolvimento · MVP</span>
-        <a href="#app" class="small">Ver a app por dentro ↓</a>
+<header class="topo">
+  <div class="wrap">
+    <span class="logo" translate="no"><i aria-hidden="true"></i>IMPERIUM</span>
+    <nav aria-label="Principal">
+      <a href="#app">A app</a>
+      <a href="#estado">Estado</a>
+      <a href="https://www.linkedin.com/in/carlos-mendes67">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero">
+  <div class="wrap">
+    <div class="abertura">
+      <h1>Saber se a obra dá dinheiro antes de ela acabar</h1>
+      <p>Gestão de obras com IA, para empresas de construção e instalações.</p>
     </div>
 
-    <figure class="painel">
-      <span class="carimbo" aria-hidden="true">Exemplo</span>
-      <div class="cab">
-        <p class="rot">Obra em curso</p>
-        <p class="obra">Remodelação de moradia · Braga</p>
-      </div>
-      <ul class="linhas">
-        <li><span>Orçamentado</span><b>24 500,00 €</b></li>
-        <li><span>Custos até hoje</span><b>17 920,00 €</b></li>
-        <li><span>Margem prevista no fim</span><b class="mau">8,4 % (orçada: 18 %)</b></li>
-        <li><span>Por cobrar</span><b>6 300,00 €</b></li>
-      </ul>
-      <div class="alerta"><strong>Porquê:</strong> o capítulo «Canalização» já gastou 92 % do orçamento com 40 % do trabalho feito.</div>
-      <figcaption>Exemplo com dados fictícios.</figcaption>
-    </figure>
+    <div class="simulador">
+      <fieldset class="obra">
+        <legend>O que aconteceu nesta obra?</legend>
+        <label><input type="checkbox" data-custo="735" data-nome="Fatura do azulejo" checked><span><b>O azulejo saiu mais caro</b><small>Fatura do fornecedor</small></span><em>+735 €</em></label>
+        <label><input type="checkbox" data-custo="1024" data-nome="Horas do canalizador"><span><b>O canalizador ficou mais uma semana</b><small>Horas registadas no diário</small></span><em>+1024 €</em></label>
+        <label><input type="checkbox" data-custo="260" data-nome="Contentor de entulho"><span><b>Foi preciso outro contentor</b><small>Fatura do fornecedor</small></span><em>+260 €</em></label>
+        <label><input type="checkbox" data-custo="1150" data-valor="1800" data-nome="Trabalho a mais"><span><b>O cliente pediu um trabalho a mais</b><small>Orçamento aceite: 1800 €</small></span><em>+1150 €</em></label>
+        <label><input type="checkbox" data-custo="-320" data-nome="Devolução de material"><span><b>Devolveu-se material</b><small>Nota de crédito</small></span><em>−320 €</em></label>
+      </fieldset>
+
+      <section class="placa" aria-labelledby="t-margem">
+        <h2 id="t-margem">Margem prevista no fim da obra</h2>
+        <p class="numero"><output id="margem" aria-live="off">12,0 %</output> <span>objetivo 15 %</span></p>
+        <div class="escala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="alvo"></i><i></i><i></i><i></i><i></i><i></i><u id="casa"></u></div>
+        <p class="pontas" aria-hidden="true"><span id="esq">−5 pontos</span><b>objetivo</b><span id="dir">+5 pontos</span></p>
+        <p class="frase" id="frase" role="status">Está <b>3,0 pontos abaixo</b> do objetivo.</p>
+        <dl>
+          <div><dt>Valor da obra</dt><dd id="valor">24 500 €</dd></div>
+          <div><dt>Custo previsto</dt><dd id="custo">21 560 €</dd></div>
+          <div><dt>Fica para a empresa</dt><dd id="fica">2940 €</dd></div>
+        </dl>
+      </section>
+    </div>
+    <p class="nota">Obra fictícia. As contas são as da app: valor da obra menos custo previsto, a dividir pelo valor.</p>
   </div>
+</section>
+
+<section class="faixa" id="app">
+  <div class="wrap lado">
+    <div>
+      <h2>A IA lê a fatura, a pessoa confirma</h2>
+      <p>Fotografa-se a fatura. O código QR e a IA preenchem os campos e propõem a obra e o capítulo.</p>
+      <p>O que veio da IA fica marcado, com um aviso quando as contas não batem certo. Sem confirmação, nada entra nos custos.</p>
+    </div>
+    <a class="ecra" href="assets/fatura.webp"><img src="assets/fatura.webp" srcset="assets/fatura-800.webp 800w, assets/fatura.webp 1600w" sizes="(min-width:960px) 720px, 92vw" width="1600" height="1154" loading="lazy" alt="Ecrã Validar fatura: a fotografia da fatura ao lado dos campos preenchidos, com a marca «lido pela IA»"></a>
+  </div>
+</section>
+
+<section class="ditado">
+  <div class="wrap">
+    <h2>O encarregado fala, o diário fica escrito</h2>
+    <p class="intro">Toque numa parte do que ele disse e veja onde foi parar.</p>
+    <div class="fala">
+      <div class="voz" role="radiogroup" aria-label="O que o encarregado disse">«<label><input type="radio" name="parte" value="ocorrencias"><span>Dia de chuva até às onze.</span></label> Depois <label><input type="radio" name="parte" value="gente"><span>o Pedro e o João</span></label> <label><input type="radio" name="parte" value="trabalhos" checked><span>rebocaram a parede da cozinha.</span></label> <label><input type="radio" name="parte" value="material"><span>Faltam dois sacos de reboco.</span></label>»</div>
+      <dl class="registo">
+        <div data-campo="trabalhos" class="aceso"><dt>Trabalhos executados</dt><dd>Alvenarias: reboco da parede da cozinha</dd></div>
+        <div data-campo="gente"><dt>Mão de obra</dt><dd>Pedro Antunes e João Silva, a partir das 11 h</dd></div>
+        <div data-campo="material"><dt>Material a pedir</dt><dd>2 sacos de reboco, para o gestor aprovar</dd></div>
+        <div data-campo="ocorrencias"><dt>Ocorrências</dt><dd>Chuva toda a manhã, obra parada até às 11 h</dd></div>
+      </dl>
+    </div>
+    <p class="nota">Exemplo tirado da app, com nomes fictícios. O diário também se escreve sem rede e segue quando a rede volta.</p>
+  </div>
+</section>
+
+<section class="quem">
+  <div class="wrap lado">
+    <div>
+      <h2>Cada pessoa vê só o que lhe toca</h2>
+      <p>A regra está na base de dados. Um encarregado não recebe os valores, nem que os procure.</p>
+      <fieldset class="papeis">
+        <legend>Ver esta obra como</legend>
+        <label><input type="radio" name="papel" value="gestor" checked><span>Gestor</span></label>
+        <label><input type="radio" name="papel" value="encarregado"><span>Encarregado</span></label>
+      </fieldset>
+    </div>
+    <div class="placa obra-placa" id="cartao" aria-live="polite">
+      <p class="avanco"><span data-dinheiro>26<sup>%</sup></span><span data-sem hidden>Obra</span></p>
+      <div>
+        <h3>Remodelação de cozinha e casa de banho</h3>
+        <p>Sofia e Pedro Almeida</p>
+        <p class="alerta" data-dinheiro>Margem de 7,7 %, abaixo do objetivo de 15 %</p>
+        <p data-sem hidden>Diário de hoje por confirmar</p>
+      </div>
+      <ul>
+        <li data-dinheiro>Orçamento, custos e margem</li>
+        <li data-dinheiro>Autos e valores por receber</li>
+        <li>Diário, fotografias e horas</li>
+        <li>Pedidos de material</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="wrap">
+    <h2>De manhã, uma placa diz o que precisa de atenção</h2>
+    <a class="ecra largo" href="assets/hoje.webp"><img src="assets/hoje.webp" srcset="assets/hoje-800.webp 800w, assets/hoje.webp 1600w" sizes="(min-width:1200px) 1120px, 92vw" width="1600" height="1342" loading="lazy" alt="Ecrã Hoje: aviso sobre a obra com a margem abaixo do objetivo, com a origem do número, a margem prevista de 7,7 %, o que falta validar e o que está por receber"></a>
+    <div class="par">
+      <a class="ecra" href="assets/margem.webp"><img src="assets/margem.webp" srcset="assets/margem-800.webp 800w, assets/margem.webp 1400w" sizes="(min-width:960px) 540px, 92vw" width="1400" height="1613" loading="lazy" alt="Ficha da obra: margem final prevista de 7,7 % e a tabela de custos por capítulo, com o que foi previsto, gasto e a diferença"></a>
+      <a class="ecra" href="assets/orcamento.webp"><img src="assets/orcamento.webp" srcset="assets/orcamento-800.webp 800w, assets/orcamento.webp 1400w" sizes="(min-width:960px) 540px, 92vw" width="1400" height="998" loading="lazy" alt="Orçamento em rascunho, por capítulos, com notas da visita e fotografias do local"></a>
+    </div>
+    <p class="nota">Capturas da app em desenvolvimento, com uma empresa fictícia. Toque numa imagem para a ver inteira.</p>
+  </div>
+</section>
+
+<section class="estado" id="estado">
+  <div class="wrap lado">
+    <div>
+      <h2>Já funciona</h2>
+      <ul class="lista">
+        <li>Orçamentos por capítulos, versões, trabalhos a mais e PDF</li>
+        <li>Faturas de fornecedores por fotografia ou PDF</li>
+        <li>Horas, custos e margem por obra</li>
+        <li>Autos de medição com retenção de garantia</li>
+        <li>Diário ditado, com fotografias e pedidos de material</li>
+        <li>App instalável, com o diário a funcionar sem rede</li>
+        <li>Alertas de margem, de prazo e de autos em falta</li>
+        <li>Resumo da semana e entrada em dois passos</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Falta</h2>
+      <ul class="lista falta">
+        <li>Enviar o resumo da semana por email</li>
+        <li>Ligar ao programa de faturação certificado</li>
+        <li>Responder a perguntas sobre as obras</li>
+        <li>Testar o ditado em telemóveis</li>
+      </ul>
+      <p class="nota">O IMPERIUM não emite faturas. Isso fica no programa certificado da empresa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feito">
+  <div class="wrap lado">
+    <div>
+      <h2>Feito com Next.js, TypeScript e Supabase</h2>
+      <p>Os dados ficam em PostgreSQL, com regras de acesso por linha. Há testes automáticos com duas empresas, para provar que uma nunca vê a outra.</p>
+      <p>As contas da margem são código com testes. A IA nunca as calcula.</p>
+    </div>
+    <div>
+      <h3>Um projeto de Carlos Mendes</h3>
+      <p>Técnico de suporte em Braga. Desenvolvi o IMPERIUM com o Claude Code. O código está num repositório privado.</p>
+      <p><a class="botao" href="https://www.linkedin.com/in/carlos-mendes67">Falar comigo no LinkedIn</a></p>
+    </div>
+  </div>
+</section>
 </main>
 
-<section class="band" id="app">
-  <div class="wrap">
-    <h2>A app por dentro</h2>
-    <p class="lead" style="margin-top:12px">Capturas da versão em desenvolvimento, com dados fictícios de uma empresa de exemplo. Toque numa imagem para a ver inteira.</p>
-    <div class="ecras">
-      <figure class="ecra largo"><a href="assets/margem.jpg"><img src="assets/margem.jpg" width="1772" height="2042" loading="lazy" alt="Ficha da obra: margem final prevista de 7,7 %, abaixo do objetivo de 15 %, com custo previsto, gasto até hoje, desvio e custo final previsto, e a tabela por capítulo"></a>
-        <figcaption><b>Margem da obra, a partir dos custos reais</b>Faturas validadas e horas registadas, comparadas com o orçamento por capítulo. O desvio e o custo final previsto mostram cedo se a obra vai ficar abaixo do objetivo.</figcaption></figure>
-      <figure class="ecra estreito alto"><a href="assets/diario-movel.jpg"><img src="assets/diario-movel.jpg" width="780" height="3586" loading="lazy" alt="Diário de obra no telemóvel: notas ditadas e o registo do dia organizado pela IA em trabalhos, mão de obra, material a pedir e ocorrências"></a>
-        <figcaption><b>Diário de obra no telemóvel</b>O encarregado dita o dia; a IA organiza em trabalhos, mão de obra, material e ocorrências; ele confirma.</figcaption></figure>
-      <figure class="ecra metade"><a href="assets/fatura.jpg"><img src="assets/fatura.jpg" width="2384" height="1720" loading="lazy" alt="Validar fatura: a foto da fatura ao lado dos campos lidos pela IA, com marcas «lido pela IA» e a obra proposta"></a>
-        <figcaption><b>Faturas de fornecedores lidas pela IA</b>Fotografa-se a fatura; o QR da AT e a IA preenchem os dados e propõem a obra e o capítulo. Nada entra nos custos sem confirmação.</figcaption></figure>
-      <figure class="ecra metade alto"><a href="assets/orcamento.jpg"><img src="assets/orcamento.jpg" width="2384" height="2600" loading="lazy" alt="Orçamento em rascunho por capítulos, com notas da visita, fotos do local e linhas da tabela de preços"></a>
-        <figcaption><b>Orçamentos por capítulos</b>Notas da visita e fotos do local; a IA propõe linhas da tabela de preços da empresa e assinala as quantidades a confirmar.</figcaption></figure>
-      <figure class="ecra inteiro alto"><a href="assets/hoje.jpg"><img src="assets/hoje.jpg" width="2384" height="2000" loading="lazy" alt="Ecrã Hoje: alerta sobre a obra com a margem abaixo do objetivo, com a fonte do número, margem prevista do conjunto das obras numa escala face ao objetivo, obras em curso, o que falta validar e o que está por receber"></a>
-        <figcaption><b>Hoje</b>O que precisa de atenção, com a origem de cada número, a margem prevista das obras face ao objetivo, o que falta validar e o que está por receber.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band faixa">
-  <div class="wrap">
-    <h2>Princípios</h2>
-    <div class="grelha">
-      <div class="cartao"><span class="n" aria-hidden="true">1</span><h3>Cada número tem origem</h3><p>A IA cita a fatura ou a nota de onde tirou cada valor. As contas da margem são determinísticas, não são adivinhadas pela IA.</p></div>
-      <div class="cartao"><span class="n" aria-hidden="true">2</span><h3>A IA propõe, a pessoa decide</h3><p>Nada é gravado sem confirmação. A IA nunca vê dados de outra empresa.</p></div>
-      <div class="cartao"><span class="n" aria-hidden="true">3</span><h3>Feito para a obra</h3><p>Uso com uma mão, ao sol e com pressa. Português de obra, não de software.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Onde está o projeto</h2>
-    <div class="grelha duas">
-      <div class="cartao">
-        <h3>Já feito</h3>
-          <ul class="feito">
-            <li>Empresas com 4 papéis, convites e registo de auditoria; dados isolados por empresa.</li>
-            <li>Clientes e fornecedores com NIF validado e importação de CSV/Excel.</li>
-            <li>Obras com estados e equipa; o encarregado só vê as suas obras.</li>
-            <li>Orçamentos por capítulos com IA, caderno de preços, versões, trabalhos a mais e PDF.</li>
-            <li>Faturas de fornecedores por foto ou PDF, lidas pelo QR da AT e pela IA, com validação.</li>
-            <li>Horas por obra e margem da obra com desvio e custo final previsto.</li>
-            <li>Autos de medição com retenção de garantia, PDF e CSV.</li>
-            <li>Diário de obra ditado, organizado pela IA e confirmado pelo encarregado.</li>
-          </ul>
-        </div>
-        <div class="cartao">
-          <h3>A seguir</h3>
-          <ul class="falta">
-            <li>Fotografias no diário e pedidos de material para aprovação.</li>
-            <li>Funcionar sem rede no telemóvel (app instalável).</li>
-            <li>Cobranças e envio para o programa de faturação certificado.</li>
-            <li>Assistente com fontes, alertas de margem e resumo semanal.</li>
-          </ul>
-        </div>
-    </div>
-    <p class="small" style="margin-top:16px">O IMPERIUM não emite faturas: isso fica no programa de faturação certificado da empresa.</p>
-  </div>
-</section>
-
-<section class="band faixa">
-  <div class="wrap">
-    <h2>Como é feito</h2>
-    <p class="lead" style="margin-top:12px">Projeto próprio, desenvolvido com o Claude Code a partir da base do <a href="https://carlosmendes67.github.io/assistente-orcamentos">Assistente de Orçamentos</a>. O código está num repositório privado.</p>
-    <div class="tags">
-      <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase (PostgreSQL)</span><span>Row Level Security</span><span>API da Anthropic (Claude)</span><span>Zod</span><span>Vitest</span><span>pgTAP</span><span>gitleaks</span>
-    </div>
-    <div class="grelha">
-      <div class="cartao"><h3>Dados isolados por empresa</h3><p>Regras de acesso na própria base de dados (RLS), verificadas por testes pgTAP com duas empresas.</p></div>
-      <div class="cartao"><h3>Segredos fora do código</h3><p>Chaves só no servidor, configuração por variáveis de ambiente e verificação de segredos antes de cada commit.</p></div>
-      <div class="cartao"><h3>Documentado</h3><p>Visão, requisitos, arquitetura, política de segurança e registo de decisões escritos antes do código.</p></div>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <div class="wrap rodape">
-    <p>© 2026 Carlos Mendes · IMPERIUM, projeto em desenvolvimento.</p>
-    <p>Esta página não usa cookies nem estatísticas. Está alojada no GitHub Pages, que pode registar o endereço IP de quem a visita.</p>
-    <a href="https://carlosmendes67.github.io/assistente-orcamentos">Ver também: Assistente de Orçamentos</a>
+  <div class="wrap">
+    <div>
+      <p>© 2026 Carlos Mendes. IMPERIUM é um projeto em desenvolvimento.</p>
+      <p>Esta página não usa cookies nem estatísticas. Está alojada no GitHub Pages, que pode registar o endereço IP de quem a visita.</p>
+    </div>
+    <nav aria-label="Outros projetos">
+      <a href="https://github.com/CarlosMendes67">GitHub</a>
+      <a href="https://carlosmendes67.github.io/site-fitapp/">FitApp</a>
+      <a href="https://carlosmendes67.github.io/assistente-orcamentos/">Assistente de Orçamentos</a>
+    </nav>
   </div>
 </footer>
 
+<script>
+const $ = id => document.getElementById(id);
+const VALOR = 24500, CUSTO = 20825, OBJETIVO = 15;
+const euros = n => n.toLocaleString('pt-PT') + ' €';
+const pontos = n => n.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const caixas = [...document.querySelectorAll('.obra input')];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+let mostrada = null, quadro;
+
+function calcular() {
+  const ativas = caixas.filter(c => c.checked);
+  const soma = campo => ativas.reduce((t, c) => t + Number(c.dataset[campo] || 0), 0);
+  const valor = VALOR + soma('valor'), custo = CUSTO + soma('custo');
+  const margem = (valor - custo) / valor * 100;
+  const dif = Math.round((margem - OBJETIVO) * 10) / 10;
+  $('valor').textContent = euros(valor);
+  $('custo').textContent = euros(custo);
+  $('fica').textContent = euros(valor - custo);
+  // escala de 11 casas, de −5 a +5 pontos; fora dela, a ponta di-lo
+  const casa = Math.min(10, Math.max(0, Math.round(margem - OBJETIVO) + 5));
+  $('casa').style.transform = `translateX(${casa * 100}%)`;
+  $('casa').dataset.estado = dif < -2 ? 'abaixo' : dif > 0 ? 'acima' : 'linha';
+  $('esq').textContent = dif < -5 ? 'além de −5 pontos' : '−5 pontos';
+  $('dir').textContent = dif > 5 ? 'além de +5 pontos' : '+5 pontos';
+  $('frase').innerHTML = dif === 0 ? 'Está <b>no objetivo</b>.' : `Está <b>${pontos(Math.abs(dif))} pontos ${dif < 0 ? 'abaixo' : 'acima'}</b> do objetivo.`;
+  contar(margem);
+}
+function contar(alvo) {
+  cancelAnimationFrame(quadro);
+  const de = mostrada ?? alvo, inicio = performance.now();
+  const passo = agora => {
+    const t = calmo.matches || de === alvo ? 1 : Math.min(1, (agora - inicio) / 380);
+    mostrada = de + (alvo - de) * (1 - (1 - t) ** 3);
+    $('margem').textContent = pontos(mostrada) + ' %';
+    if (t < 1) quadro = requestAnimationFrame(passo);
+  };
+  passo(inicio);
+}
+caixas.forEach(c => c.addEventListener('change', calcular));
+calcular();
+
+const partes = document.querySelectorAll('[name=parte]');
+const acender = () => {
+  const parte = document.querySelector('[name=parte]:checked').value;
+  document.querySelectorAll('[data-campo]').forEach(c => c.classList.toggle('aceso', c.dataset.campo === parte));
+};
+partes.forEach(r => r.addEventListener('change', acender));
+acender();
+
+const verComo = () => {
+  const gestor = document.querySelector('[name=papel]:checked').value === 'gestor';
+  $('cartao').querySelectorAll('[data-dinheiro]').forEach(e => e.hidden = !gestor);
+  $('cartao').querySelectorAll('[data-sem]').forEach(e => e.hidden = gestor);
+};
+document.querySelectorAll('[name=papel]').forEach(r => r.addEventListener('change', verComo));
+verComo(); // o browser pode repor a escolha anterior
+</script>
 </body>
 </html>
