@@ -6,6 +6,14 @@ Small construction and trade companies often find out a job lost money only afte
 
 <br/>
 
+### Try it
+
+A free demo with a made-up company, no account needed: **[open it in the browser](https://imperium-obras.vercel.app)** or download it for [Windows](https://github.com/CarlosMendes67/site-imperium/releases/latest/download/IMPERIUM-Windows.exe), [Linux](https://github.com/CarlosMendes67/site-imperium/releases/latest/download/IMPERIUM-Linux.AppImage) or [Android](https://github.com/CarlosMendes67/site-imperium/releases/latest/download/IMPERIUM-Android.apk). On iPhone, open it in Safari and choose Share, then Add to Home Screen.
+
+The programs open the online demo in their own window, so they need internet. They are not signed, so Windows and Android ask before running them. Use made-up data only: each demo lasts 7 days and is then deleted. Photo and invoice uploads are off, and so is the AI.
+
+<br/>
+
 ### Principles
 
 **Every number has a source.** The AI cites the invoice or note behind each value; margin maths is deterministic.
