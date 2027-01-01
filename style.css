@@ -87,6 +87,9 @@ a,button,label,input{touch-action:manipulation}
 .botao.claro{background:none;box-shadow:inset 0 0 0 2px var(--tinta)}
 .botao.claro:hover{background:var(--tinta);color:var(--branco)}
 
+.video{scroll-margin-top:32px;padding:0 0 clamp(56px,8vw,112px)}
+.video video{display:block;width:100%;max-width:390px;height:auto;border-radius:4px}
+
 .ditado{background:var(--laranja)}
 .ditado .intro{margin-top:14px;font-size:19px}
 .ditado .nota{color:var(--tinta)}

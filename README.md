@@ -14,6 +14,14 @@ The programs open the online demo in their own window, so they need internet. Th
 
 <br/>
 
+### See it in 28 seconds
+
+<a href="https://carlosmendes67.github.io/site-imperium/#video"><img src="assets/demo-animada.webp" alt="IMPERIUM demo: confirming an invoice lowers the job's projected margin from 4.0% to 0.7%" width="300"/></a>
+
+Confirming a supplier invoice lowers the job's projected margin from 4.0% to 0.7%. [Watch the video](https://carlosmendes67.github.io/site-imperium/#video) (in Portuguese, no sound, made-up data).
+
+<br/>
+
 ### Principles
 
 **Every number has a source.** The AI cites the invoice or note behind each value; margin maths is deterministic.
