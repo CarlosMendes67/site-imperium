@@ -72,8 +72,6 @@ IMPERIUM does not issue invoices. That stays in the company's certified invoicin
 | Security | Keys only on the server, environment-based config, gitleaks before each commit |
 | Process | Vision, requirements, architecture, security policy and decision log written before the code |
 
-Started from the foundation of [Assistente de Orçamentos](https://github.com/CarlosMendes67/assistente-orcamentos).
-
 <br/>
 
 ### Try the idea
